@@ -39,7 +39,7 @@
     stationList[] = {{"ESP32-CAM-CONNECT",REDACTED_SECRET_0, true}};
 #endif
 
-// Version string
+// Upstream version string
 #include "src/version.h"
 
 // Pin Mappings
