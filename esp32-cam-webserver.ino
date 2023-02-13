@@ -363,7 +363,7 @@ void StartCamera() {
         critERR = "<h1>Error!</h1><hr><p>Camera module failed to initialise!</p><p>Please reset (power off/on) the camera.</p>";
         critERR += "<p>We will continue to reboot once per minute since this error sometimes clears automatically.</p>";
         // Start a 60 second watchdog timer
-        esp_task_wdt_init(60,true);
+        esp_task_wdt_init(WDT_TIMEOUT,true);
         esp_task_wdt_add(NULL);
     } else {
         Serial.println("Camera init succeeded");
@@ -415,30 +415,30 @@ void StartCamera() {
         * https://github.com/espressif/esp32-camera/blob/master/driver/include/sensor.h#L149
         */
 
-        //s->set_framesize(s, FRAMESIZE_SVGA); // FRAMESIZE_[QQVGA|HQVGA|QVGA|CIF|VGA|SVGA|XGA|SXGA|UXGA|QXGA(ov3660)]);
-        //s->set_quality(s, val);       // 10 to 63
-        //s->set_brightness(s, 0);      // -2 to 2
-        //s->set_contrast(s, 0);        // -2 to 2
-        //s->set_saturation(s, 0);      // -2 to 2
-        //s->set_special_effect(s, 0);  // 0 to 6 (0 - No Effect, 1 - Negative, 2 - Grayscale, 3 - Red Tint, 4 - Green Tint, 5 - Blue Tint, 6 - Sepia)
-        //s->set_whitebal(s, 1);        // aka 'awb' in the UI; 0 = disable , 1 = enable
-        //s->set_awb_gain(s, 1);        // 0 = disable , 1 = enable
-        //s->set_wb_mode(s, 0);         // 0 to 4 - if awb_gain enabled (0 - Auto, 1 - Sunny, 2 - Cloudy, 3 - Office, 4 - Home)
-        //s->set_exposure_ctrl(s, 1);   // 0 = disable , 1 = enable
-        //s->set_aec2(s, 0);            // 0 = disable , 1 = enable
-        //s->set_ae_level(s, 0);        // -2 to 2
-        //s->set_aec_value(s, 300);     // 0 to 1200
-        //s->set_gain_ctrl(s, 1);       // 0 = disable , 1 = enable
-        //s->set_agc_gain(s, 0);        // 0 to 30
-        //s->set_gainceiling(s, (gainceiling_t)0);  // 0 to 6
-        //s->set_bpc(s, 0);             // 0 = disable , 1 = enable
-        //s->set_wpc(s, 1);             // 0 = disable , 1 = enable
-        //s->set_raw_gma(s, 1);         // 0 = disable , 1 = enable
-        //s->set_lenc(s, 1);            // 0 = disable , 1 = enable
-        //s->set_hmirror(s, 0);         // 0 = disable , 1 = enable
-        //s->set_vflip(s, 0);           // 0 = disable , 1 = enable
-        //s->set_dcw(s, 1);             // 0 = disable , 1 = enable
-        //s->set_colorbar(s, 0);        // 0 = disable , 1 = enable
+        s->set_quality(s, DEFAULT_QUALITY);       // 10 to 63
+        s->set_brightness(s, DEFAULT_BRIGHTNESS);      // -2 to 2
+        s->set_contrast(s, DEFAULT_CONTRAST);        // -2 to 2
+        s->set_saturation(s, DEFAULT_SATURATION);      // -2 to 2
+        s->set_special_effect(s, DEFAULT_SPECIAL_EFFECT);  // 0 to 6 (0 - No Effect, 1 - Negative, 2 - Grayscale, 3 - Red Tint, 4 - Green Tint, 5 - Blue Tint, 6 - Sepia)
+        s->set_whitebal(s, DEFAULT_WHITEBAL);        // aka 'awb' in the UI; 0 = disable , 1 = enable
+        s->set_awb_gain(s, DEFAULT_AWB_GAIN);        // 0 = disable , 1 = enable
+        s->set_wb_mode(s, DEFAULT_WB_MODE);         // 0 to 4 - if awb_gain enabled (0 - Auto, 1 - Sunny, 2 - Cloudy, 3 - Office, 4 - Home)
+        s->set_exposure_ctrl(s, DEFAULT_EXPOSURE_CTRL);   // 0 = disable , 1 = enable
+        s->set_aec2(s, DEFAULT_AEC2);            // 0 = disable , 1 = enable
+        s->set_ae_level(s, DEFAULT_AE_LEVEL);        // -2 to 2
+        s->set_aec_value(s, DEFAULT_AEC_VALUE);     // 0 to 1200
+        s->set_gain_ctrl(s, DEFAULT_GAIN_CTRL);       // 0 = disable , 1 = enable
+        s->set_agc_gain(s, DEFAULT_AGC_GAIN);        // 0 to 30
+        s->set_gainceiling(s, (gainceiling_t)DEFAULT_GAINCEILING);  // 0 to 6
+        s->set_bpc(s, DEFAULT_BPC);             // 0 = disable , 1 = enable
+        s->set_wpc(s, DEFAULT_WPC);             // 0 = disable , 1 = enable
+        s->set_raw_gma(s, DEFAULT_RAW_GMA);         // 0 = disable , 1 = enable
+        s->set_lenc(s, DEFAULT_LENC);            // 0 = disable , 1 = enable
+        s->set_hmirror(s, DEFAULT_HMIRROR);         // 0 = disable , 1 = enable
+        s->set_vflip(s, DEFAULT_VFLIP);           // 0 = disable , 1 = enable
+        s->set_dcw(s, DEFAULT_DCW);             // 0 = disable , 1 = enable
+        s->set_colorbar(s, DEFAULT_COLORBAR);        // 0 = disable , 1 = enable
+        s->set_dcw(s, DEFAULT_DCW);
     }
     // We now have camera with default init
 }
