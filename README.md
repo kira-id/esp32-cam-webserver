@@ -1,6 +1,6 @@
-# ESP32-CAM Web Server: Simple, Configurable, and Ready for Your Projects
+# ESP32-CAM Web Server: Configurable, OTA-Ready, and Smart Home Friendly
 
-This repository provides a practical, easy-to-modify web server for ESP32-based camera modules, especially the popular AI-THINKER ESP32-CAM. It’s designed for users who want a straightforward webcam solution without unnecessary complexity.
+This repository provides a practical, easy-to-modify web server for ESP32-based camera modules, especially the popular AI-THINKER ESP32-CAM. It's designed for users who want a straightforward webcam solution without unnecessary complexity.
 
 ## Why This Repository?
 
@@ -55,7 +55,7 @@ Unlike many ESP32-CAM examples, this one avoids hardcoded settings and provides 
    - Upload the sketch via the IDE.
 
 5. **Access**
-   - Connect to the camera’s Access Point or your configured WiFi network.
+   - Connect to the camera's Access Point or your configured WiFi network.
    - Open the web interface at the reported IP address.
 
 ## Detailed Installation and Usage
